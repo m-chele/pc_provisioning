@@ -1,0 +1,7 @@
+---
+- name: Apt packages installed
+  tags: apt
+  ansible.builtin.apt:
+    pkg: "{{ mc_apt_packages }}"
+    state: latest
+    update_cache: true

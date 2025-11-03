@@ -1,0 +1,11 @@
+---
+mc_apt_packages:
+  - curl
+  - wget
+  - lsb-release
+  - ca-certificates
+  - software-properties-common
+  - gnupg
+  - zip
+  - unzip
+  - git

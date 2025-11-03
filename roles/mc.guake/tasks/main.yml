@@ -1,0 +1,24 @@
+---
+- name: debug user
+  debug:
+    msg: "Logged in as {{ pc_username }}"
+
+- name: Guake package installed
+  ansible.builtin.apt:
+    pkg: guake
+    state: latest
+    update_cache: true
+
+- name: Copy Guake preferences file
+  copy:
+    src: mc_guake_prefs
+    dest: /home/{{ pc_username }}/mc_guake_prefs.pref
+    owner: "{{ pc_username }}"
+    group: "{{ pc_username }}"
+    mode: '0644'
+
+- name: Restore Guake preferences
+  become_user: "{{ pc_username }}"
+  command: guake --restore-preferences /home/{{ pc_username }}/mc_guake_prefs.pref
+  args:
+    creates: /home/{{ pc_username }}/.config/guake/mc_guake_prefs_restored.flag

@@ -1,0 +1,41 @@
+---
+- name: Installing Zsh package
+  ansible.builtin.apt:
+    name: zsh
+    update_cache: yes
+
+- name: Cloning oh-my-zsh
+  become_user: "{{ pc_username }}"
+  ansible.builtin.git:
+    repo: "https://github.com/robbyrussell/oh-my-zsh.git"
+    dest: "/home/{{ pc_username }}/.oh-my-zsh"
+    umask: "022"
+
+- name: Copying .zshrc from the template
+  become_user: "{{ pc_username }}"
+  ansible.builtin.command: "cp /home/{{ pc_username }}/.oh-my-zsh/templates/zshrc.zsh-template /home/{{ pc_username }}/.zshrc"
+
+- name: Setting Zsh as the default shell
+  ansible.builtin.user:
+    name: "{{ pc_username }}"
+    shell: /bin/zsh
+
+- name: Creating .zprofile file
+  become_user: "{{ pc_username }}"
+  ansible.builtin.file:
+    path: "/home/{{ pc_username }}/.zprofile"
+    state: touch
+
+- name: Manually setting zsh for ENV variables
+  become_user: "{{ pc_username }}"
+  ansible.builtin.lineinfile:
+    dest: "/home/{{ pc_username }}/.zprofile"
+    line: '. "$HOME/.profile"'
+
+- name: Custom aliases placeholder for .zshrc
+  ansible.builtin.copy:
+    src: "aliases.zsh"
+    dest: "/home/{{ pc_username }}/.oh-my-zsh/custom/"
+    owner: "{{ pc_username }}"
+    group: "{{ pc_username }}"
+    mode: '0644'

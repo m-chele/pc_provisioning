@@ -1,0 +1,14 @@
+---
+- name: Ubuntu PC provisioning
+  hosts: all
+  become: true
+
+  vars:
+    current_user: "{{ lookup('env', 'USER') }}"
+
+  roles:
+    - { role: mc.guake, tags: guake, vars: { pc_username: "{{ current_user }}" } }
+    - { role: mc.apt, tags: apt }
+    - { role: mc.snap, tags: snap }
+    - { role: mc.zsh, tags: zsh , vars: { pc_username: "{{ current_user }}" } }
+

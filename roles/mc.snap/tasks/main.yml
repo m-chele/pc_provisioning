@@ -1,0 +1,7 @@
+---
+- name: Snap packages installed
+  tags: snap
+  community.general.snap:
+    name: "{{ mc_snap_packages }}"
+    classic: true
+
